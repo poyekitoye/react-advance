@@ -1,69 +1,85 @@
-import Image from "next/image";
+import { Navbar } from "@/components/Navbar";
+import { ProductCard } from "@/components/ProductCard";
+
+export interface Product {
+  name: string;
+  price: number;
+  description: string;
+  inStock: boolean;
+  category: string;
+  imageUrl: string;
+}
+
+export const products: Product[] = [
+  {
+    name: "Wireless Noise-Cancelling Headphones",
+    price: 249.99,
+    description:
+      "Over-ear Bluetooth headphones with 30-hour battery life and active noise cancellation.",
+    inStock: true,
+    category: "Electronics",
+    imageUrl:
+      "/images/image1.png",
+  },
+  {
+    name: "Ergonomic Mesh Office Chair",
+    price: 320.0,
+    description:
+      "Adjustable lumbar support chair with breathable mesh back and 4D armrests.",
+    inStock: true,
+    category: "Furniture",
+    imageUrl:
+      "/images/image1.png",
+  },
+  {
+    name: "Stainless Steel Pour-Over Kettle",
+    price: 54.5,
+    description:
+      "Gooseneck kettle with built-in thermometer for precise coffee brewing.",
+    inStock: false,
+    category: "Kitchen",
+    imageUrl:
+      "/images/image1.png",
+  },
+  {
+    name: "Mechanical Gaming Keyboard",
+    price: 129.0,
+    description:
+      "Compact 75% layout keyboard with hot-swappable tactile switches and RGB backlighting.",
+    inStock: true,
+    category: "Electronics",
+    imageUrl:
+      "/images/image1.png",
+  },
+  {
+    name: "Organic Cotton Crewneck T-Shirt",
+    price: 28.0,
+    description:
+      "Heavyweight, pre-shrunk everyday tee made from 100% organic cotton.",
+    inStock: false,
+    category: "Apparel",
+    imageUrl:
+      "/images/image1.png",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="bg-white space-y-4 h-screen" >
+      <Navbar />
+      <div className="grid gap-4 grid-cols-4" >
+      {products.map(({ name, description, price, inStock, category,imageUrl },i) => (
+        <ProductCard
+        key={i}
+          name={name}
+          description={description}
+          price={price}
+          inStock={inStock}
+          category={category}
+          imageUrl={imageUrl}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      ))}
+      </div>
     </div>
   );
 }
